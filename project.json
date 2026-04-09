@@ -1,0 +1,20 @@
+{
+  "overview": "Hue&Bae is a nail polish e-commerce store where customers can browse a colorful product catalog, add items to a cart, and place orders with cash on delivery. Orders come with dynamic delivery time estimates based on the customer's location. An admin dashboard lets staff view and manage all incoming orders.",
+  "features": [
+    "Product catalog with nail polish colors, prices, and descriptions",
+    "Shopping cart with quantity selection and persistent state",
+    "Checkout with customer name, phone, delivery location, and cash on delivery",
+    "Order confirmation with dynamic delivery time estimate (1–5 days based on location)",
+    "Admin dashboard to view, filter, and update order statuses"
+  ],
+  "category": "e-commerce",
+  "tags": [
+    "nail-polish",
+    "e-commerce",
+    "shopping-cart",
+    "cash-on-delivery",
+    "admin-dashboard",
+    "order-management"
+  ],
+  "last_updated": "2026-04-09T09:42:34.025Z"
+}

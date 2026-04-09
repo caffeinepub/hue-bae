@@ -1,0 +1,103 @@
+// Version: 3.0.0
+type CartItem__1044444615 =
+  {productId : ProductId__160010635; quantity : Nat};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OldOrderItem__518217749 =
+  {price : Nat; productId : Nat; productName : Text; quantity : Nat};
+type OldOrderStatus__13175761 = {#delivered; #pending; #ready};
+type OldOrder__235915581 =
+  {
+    createdAt : Int;
+    customerName : Text;
+    deliveryEstimate : Text;
+    deliveryLocation : Text;
+    id : Nat;
+    items : [OldOrderItem__518217749];
+    orderNumber : Text;
+    phone : Text;
+    specialInstructions : ?Text;
+    status : OldOrderStatus__13175761
+  };
+type OrderId__197865225 = Nat;
+type OrderItem__241319351 =
+  {
+    price : Nat;
+    productId : ProductId__160010635;
+    productName : Text;
+    quantity : Nat
+  };
+type OrderStatus__272730104 = {#delivered; #pending; #ready};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    customerName : Text;
+    deliveryEstimate : Text;
+    deliveryLocation : Text;
+    email : Text;
+    id : OrderId__197865225;
+    items : [OrderItem__241319351];
+    orderNumber : Text;
+    phone : Text;
+    specialInstructions : ?Text;
+    status : OrderStatus__272730104
+  };
+type ProductId__160010635 = Nat;
+type Product__389207432 =
+  {
+    colorHex : Text;
+    fullDescription : Text;
+    id : Nat;
+    inStock : Bool;
+    name : Text;
+    price : Nat;
+    shortDescription : Text
+  };
+type SessionId__1052913375 = Text;
+type Timestamp__301639476 = Int;
+actor ({
+  stable carts :
+    {
+      var root : Node__46230540<SessionId__1052913375, [CartItem__1044444615]>;
+      var size : Nat__490723111
+    };
+  in orders : List__415060402<OldOrder__235915581>;
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__389207432]];
+      var elementIndex : Nat__490723111
+    }
+}, {
+  stable carts :
+    {
+      var root : Node__46230540<SessionId__1052913375, [CartItem__1044444615]>;
+      var size : Nat__490723111
+    };
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__141779993]];
+      var elementIndex : Nat__490723111
+    };
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__389207432]];
+      var elementIndex : Nat__490723111
+    }
+}) ;

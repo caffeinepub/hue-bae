@@ -1,0 +1,86 @@
+type Timestamp = int;
+type SessionId = text;
+type ProductId = nat;
+type Product = 
+ record {
+   colorHex: text;
+   fullDescription: text;
+   id: nat;
+   inStock: bool;
+   name: text;
+   price: nat;
+   shortDescription: text;
+ };
+type PlaceOrderRequest = 
+ record {
+   customerName: text;
+   deliveryLocation: text;
+   email: text;
+   phone: text;
+   sessionId: SessionId;
+   specialInstructions: opt text;
+ };
+type OrderStatus = 
+ variant {
+   delivered;
+   pending;
+   ready;
+ };
+type OrderItem = 
+ record {
+   price: nat;
+   productId: ProductId;
+   productName: text;
+   quantity: nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerName: text;
+   deliveryEstimate: text;
+   deliveryLocation: text;
+   email: text;
+   id: OrderId;
+   items: vec OrderItem;
+   orderNumber: text;
+   phone: text;
+   specialInstructions: opt text;
+   status: OrderStatus;
+ };
+type CartItem = 
+ record {
+   productId: ProductId;
+   quantity: nat;
+ };
+type Cart = 
+ record {
+   items: vec CartItem;
+   sessionId: SessionId;
+ };
+type AdminLoginResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+service : {
+  addToCart: (sessionId: SessionId, productId: ProductId, quantity: nat) ->
+   ();
+  adminListOrders: (token: text, status: opt OrderStatus, orderNumber:
+   opt text, customerName: opt text) -> (vec Order) query;
+  adminLogin: (username: text, password: text) -> (AdminLoginResult);
+  adminUpdateOrderStatus: (token: text, id: OrderId, newStatus:
+   OrderStatus) -> (bool);
+  clearCart: (sessionId: SessionId) -> ();
+  filterProducts: (colorHex: opt text, minPrice: opt nat, maxPrice:
+   opt nat) -> (vec Product) query;
+  getCart: (sessionId: SessionId) -> (Cart) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  listProducts: () -> (vec Product) query;
+  placeOrder: (req: PlaceOrderRequest) -> (Order);
+  removeFromCart: (sessionId: SessionId, productId: ProductId) -> ();
+  searchProducts: (keyword: text) -> (vec Product) query;
+  updateCartItem: (sessionId: SessionId, productId: ProductId, quantity:
+   nat) -> ();
+}
